@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The MPI Strategy: Compound Interest Explained</title>
+<meta name="description" content="A readable guide to the MPI Financial Services strategy: max-funded IUL, index loans and compound interest.">
+<style>
+:root{--bg1:#030a1f;--bg2:#08183f;--bg3:#0f2d6b;--text:#e6eeff;--muted:#a9bbe0;--accent:#5ab0ff;--accent2:#7c5cff;
+  --card:rgba(255,255,255,.06);--line:rgba(140,180,255,.18)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);line-height:1.75;font-size:18px;
+  background:linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 50%,var(--bg3) 100%) fixed;min-height:100vh;overflow-x:hidden}
+.glow{position:fixed;border-radius:50%;filter:blur(110px);z-index:-1;pointer-events:none}
+.g1{width:480px;height:480px;background:#2b6cff;top:-120px;right:-100px;opacity:.35}
+.g2{width:420px;height:420px;background:#6a3dff;bottom:-120px;left:-120px;opacity:.25}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(18px,5vw,56px);
+  background:rgba(3,10,31,.7);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{color:#fff;text-decoration:none;font-weight:700;display:flex;align-items:center;gap:10px}
+.dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 14px var(--accent)}
+.nav nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:99px;transition:.2s}
+.nav nav a:hover,.nav nav a.on{color:#fff;background:rgba(90,176,255,.16)}
+main{max-width:900px;margin:0 auto;padding:0 22px}
+.hero{padding:90px 0 60px;text-align:center}
+.eyebrow{display:inline-block;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);padding:5px 14px;border-radius:99px;background:rgba(90,176,255,.08)}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.12;margin:22px 0;font-weight:800;letter-spacing:-1px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#6fc0ff,#9b86ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(18px,2.4vw,22px);color:var(--muted);max-width:660px;margin:0 auto}
+.cta{display:flex;gap:14px;justify-content:center;margin:34px 0;flex-wrap:wrap}
+.btn{padding:13px 28px;border-radius:99px;text-decoration:none;font-weight:600;color:#fff;background:linear-gradient(90deg,#2f80ff,#6a4dff);box-shadow:0 8px 28px rgba(60,120,255,.4);transition:.25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:30px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 16px}
+.stat b{display:block;font-size:34px;color:#fff}
+.stat span{font-size:14px;color:var(--muted);line-height:1.4;display:block}
+.section{position:relative;margin:26px 0;padding:42px clamp(22px,5vw,48px);border-radius:24px;
+  background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,20,.35)}
+.num{position:absolute;top:18px;right:26px;font-size:64px;font-weight:800;line-height:1;color:rgba(120,170,255,.12)}
+h2{font-size:clamp(26px,4vw,36px);margin-bottom:14px;letter-spacing:-.5px}
+h3{font-size:19px;margin-bottom:4px}
+.section p{color:#cfdcf7;margin-bottom:10px}
+strong{color:#fff}
+.ts{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);text-decoration:none;padding:2px 10px;border:1px solid var(--line);border-radius:99px;margin-left:6px;white-space:nowrap;transition:.2s}
+.ts:hover{background:rgba(90,176,255,.15)}
+.points{list-style:none;margin-top:18px;display:grid;gap:12px}
+.points li{padding:16px 18px 16px 52px;position:relative;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:14px;color:#d6e2fb}
+.points li::before{content:"";position:absolute;left:20px;top:25px;width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 0 4px rgba(90,176,255,.15)}
+.steps{list-style:none;counter-reset:s;margin:26px 0 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.steps li{counter-increment:s;text-align:center;padding:18px 8px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-weight:700;color:#fff;text-transform:capitalize}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;margin:0 auto 8px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+.compare div{padding:24px;text-align:center;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.compare b{display:block;font-size:40px;color:#fff}
+.compare span{color:var(--muted);font-size:15px;line-height:1.4;display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 18px;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(90,176,255,.5)}
+.card .ic{font-size:28px;margin-bottom:6px}
+.card p{font-size:16px;line-height:1.55;margin:0}
+.search{width:100%;margin:6px 0 18px;padding:14px 20px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:16px;outline:none}
+.search:focus{border-color:var(--accent)}
+details{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+summary{cursor:pointer;padding:16px 22px;font-weight:600;color:#fff;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details[open]{border-color:rgba(90,176,255,.45)}
+details ul{padding:0 22px 16px 42px;color:#cfdcf7;font-size:16.5px}
+details li{margin-bottom:8px}
+.empty{display:none;color:var(--muted);text-align:center}
+.note{margin:30px 0 60px;padding:22px 26px;border-left:3px solid var(--accent2);background:rgba(124,92,255,.08);border-radius:0 16px 16px 0;font-size:15px;color:var(--muted)}
+.note a{color:var(--accent)}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:700px){.nav nav{display:none}body{font-size:17px}.num{font-size:44px}.compare{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<div class="progress"><span id="bar"></span></div>
+<header class="nav">
+  <a class="brand" href="#top"><span class="dot"></span>MPI Strategy</a>
+  <nav id="menu">
+    <a href="#principles">Principles</a><a href="#steps">Five steps</a><a href="#leverage">Leverage</a>
+    <a href="#benefits">Benefits</a><a href="#implement">Implementation</a><a href="#faq">FAQ</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <p class="eyebrow">Education · Finance</p>
+  <h1>The MPI Strategy: <em>Compound Interest</em> Explained</h1>
+  <p class="lead">How the MPI Financial Services presentation combines life insurance, real estate and business investments in pursuit of passive income and tax-free cash flow.</p>
+  <div class="cta">
+    <a class="btn" href="#principles">Start reading</a>
+    <a class="btn ghost" href="https://www.youtube.com/watch?v=50QYYXr4OGc" target="_blank" rel="noopener">Watch the presentation ↗</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>5</b><span>sequential steps to financial freedom</span></div>
+    <div class="stat"><b>0%</b><span>floor on an IUL against market losses</span></div>
+    <div class="stat"><b>~5%</b><span>cost of an index loan, per the presentation</span></div>
+  </div>
+</section>
+
+<section class="section" id="principles">
+  <div class="num">01</div>
+  <h2>Core Principles</h2>
+  <ul class="points">
+    <li>The strategy is presented as a path to <strong>financial freedom</strong> that combines life insurance, real estate and business investments to maximize passive income and secure tax-free cash flow.<a class="ts" href="https://www.youtube.com/watch?v=50QYYXr4OGc&t=39s" target="_blank" rel="noopener">▶ 00:39</a></li>
+    <li>Traditional plans such as <strong>401(k)s and Roth IRAs</strong> are criticized because a high balance does not always translate into high monthly payouts.<a class="ts" href="https://www.youtube.com/watch?v=50QYYXr4OGc&t=221s" target="_blank" rel="noopener">▶ 03:41</a></li>
+    <li><strong>Max-funded life insurance</strong> prioritizes growth and low expenses to help reach goals like early retirement, market security and generational wealth.<a class="ts" href="https://www.youtube.com/watch?v=50QYYXr4OGc&t=523s" target="_blank" rel="noopener">▶ 08:43</a></li>
+    <li><strong>Compound interest</strong> is the foundational tool: paired with discipline and time, it builds wealth regardless of your starting position.<a class="ts" href="https://www.youtube.com/watch?v=50QYYXr4OGc&t=558s" target="_blank" rel="noopener">▶ 09:18</a></li>
+  </ul>
+</section>
+
+<section class="section" id="steps">
+  <div class="num">02</div>
+  <h2>The Five Steps to Financial Freedom</h2>
+  <p>The strategy has five sequential steps.<a class="ts" href="https://www.youtube.com/watch?v=50QYYXr4OGc&t=609s" target="_blank" rel="noopener">▶ 10:09</a></p>
+  <ol class="steps"><li>Save</li><li>Protect</li><li>Grow</li><li>Leverage</li><li>Use time</li></ol>
+  <ul class="points">
+    <li><strong>Pay yourself first.</strong> Commit to saving at least 10% of your income to build accessible cash reserves and open opportunities.<a class="ts" href="https://www.youtube.com/watch?v=50QYYXr4OGc&t=667s" target="_blank" rel="noopener">▶ 11:07</a></li>
+    <li><strong>Protect with an IUL.</strong> Max-funded Indexed Universal Life (IUL) policies protect assets, offer tax advantages and provide a 0% floor to prevent market-related losses.<a class="ts" href="https://www.youtube.com/watch?v=50QYYXr4OGc&t=724s" target="_blank" rel="noopener">▶ 12:04</a></li>
+    <li><strong>On criticism.</strong> Critics cite high fees or poor performance, but the presentation says these typically stem from underfunded policy designs, not the product itself when properly structured.<a class="ts" href="https://www.youtube.com/watch?v=50QYYXr4OGc&t=828s" target="_blank" rel="noopener">▶ 13:48</a></li>
+    <li><strong>Grow with compounding.</strong> Savings grow inside the policy, with potential returns linked to indices like the S&amp;P 500.<a class="ts" href="https://www.youtube.com/watch?v=50QYYXr4OGc&t=1086s" target="_blank" rel="noopener">▶ 18:06</a></li>
+    <li><strong>Rates matter.</strong> Higher compound rates can turn modest savings into substantial sums over time.<a class="ts" href="https://www.youtube.com/watch?v=50QYYXr4OGc&t=1173s" target="_blank" rel="noopener">▶ 19:33</a></li>
+  </ul>
+</section>
+
+<section class="section" id="leverage">
+  <div class="num">03</div>
+  <h2>Leveraging IUL Policies</h2>
+  <ul class="points">
+    <li>Policyholders can take <strong>loans against their cash value</strong> while continuing to earn interest credits.<a class="ts" href="https://www.youtube.com/watch?v=50QYYXr4OGc&t=1241s" target="_blank" rel="noopener">▶ 20:41</a></li>
+    <li>The <strong>“match strategy”</strong> uses index loans as additional contributions to the IUL, leveraging the insurance company’s capital without the high net worth or credit checks typical of bank-based premium financing.<a class="ts" href="https://www.youtube.com/watch?v=50QYYXr4OGc&t=1491s" target="_blank" rel="noopener">▶ 24:51</a></li>
+    <li>Eligibility depends on accumulated cash value, with the potential to <strong>increase annual contributions every two years</strong>.<a class="ts" href="https://www.youtube.com/watch?v=50QYYXr4OGc&t=1615s" target="_blank" rel="noopener">▶ 26:55</a></li>
+    <li>The <strong>0% floor</strong> protects against market losses, and loan interest owed in negative years can be covered by the policy’s internal cash value.<a class="ts" href="https://www.youtube.com/watch?v=50QYYXr4OGc&t=1728s" target="_blank" rel="noopener">▶ 28:48</a></li>
+  </ul>
+</section>
+
+<section class="section" id="benefits">
+  <div class="num">04</div>
+  <h2>Benefits and Applications</h2>
+  <p>An IUL can serve as a financial foundation, offering tax-free growth potential, a 0% floor and access to cash value through index loans.<a class="ts" href="https://www.youtube.com/watch?v=50QYYXr4OGc&t=1812s" target="_blank" rel="noopener">▶ 30:12</a></p>
+  <div class="compare">
+    <div><b>≈ 5%</b><span>approximate cost of borrowing via an index loan</span></div>
+    <div><b>up to 10%</b><span>interest credits the underlying funds can earn</span></div>
+  </div>
+  <p>That gap creates opportunities for supplemental income and leveraged investments.<a class="ts" href="https://www.youtube.com/watch?v=50QYYXr4OGc&t=2103s" target="_blank" rel="noopener">▶ 35:03</a></p>
+  <p>Loans can fund <strong>real estate, business ventures and strategic partnerships</strong>, which the presentation says may accelerate wealth and mitigate risks of traditional borrowing.<a class="ts" href="https://www.youtube.com/watch?v=50QYYXr4OGc&t=1939s" target="_blank" rel="noopener">▶ 32:19</a></p>
+</section>
+
+<section class="section" id="implement">
+  <div class="num">05</div>
+  <h2>Long-Term Wealth and Implementation</h2>
+  <p>Financial freedom is a consistent, long-term process: save, protect capital in an IUL, leverage it for growth, and reinvest profits to compound results.<a class="ts" href="https://www.youtube.com/watch?v=50QYYXr4OGc&t=2239s" target="_blank" rel="noopener">▶ 37:19</a></p>
+  <div class="cards">
+    <article class="card"><div class="ic">🛡️</div><h3>Protection</h3><p>Lifelong coverage, living benefits up to $1 million for specific illnesses, and legal protection against creditors and lawsuits.<a class="ts" href="https://www.youtube.com/watch?v=50QYYXr4OGc&t=2328s" target="_blank" rel="noopener">▶ 38:48</a></p></article>
+    <article class="card"><div class="ic">💸</div><h3>Access</h3><p>Tax-free compounding potential, a 0% floor, and penalty-free access to cash value for passive income or early retirement.<a class="ts" href="https://www.youtube.com/watch?v=50QYYXr4OGc&t=2397s" target="_blank" rel="noopener">▶ 39:57</a></p></article>
+    <article class="card"><div class="ic">🤝</div><h3>Network</h3><p>MPI provides insurance agents, CPAs and estate attorneys to customize and manage policies.<a class="ts" href="https://www.youtube.com/watch?v=50QYYXr4OGc&t=2483s" target="_blank" rel="noopener">▶ 41:23</a></p></article>
+    <article class="card"><div class="ic">📝</div><h3>Process</h3><p>Apply for a policy, complete a health exam, set up regular contributions, and reinvest profits.<a class="ts" href="https://www.youtube.com/watch?v=50QYYXr4OGc&t=2531s" target="_blank" rel="noopener">▶ 42:11</a></p></article>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="num">06</div>
+  <h2>Frequently Asked Questions</h2>
+  <p>Short answers from the MPI FAQ video series. Viewers can email further questions for future videos.</p>
+  <input class="search" id="q" type="search" placeholder="Search the FAQ (e.g. loan, fees, 401(k))…" aria-label="Search FAQ">
+  <div id="faqs"></div>
+  <p class="empty" id="empty">No matching questions.</p>
+</section>
+
+<section class="note">
+  <p><strong>Important:</strong> This page summarizes promotional and educational videos from MPI Financial Services. The claims, rates and outcomes are the presenters’, not independent verification, and IUL policies carry fees, limits and risks. This is not financial, tax or legal advice. Consult a licensed professional before acting.</p>
+  <p style="margin-top:10px">Sources: <a href="https://www.youtube.com/watch?v=50QYYXr4OGc" target="_blank" rel="noopener">MPI Presentation</a> and the FAQ videos linked in each answer above.</p>
+</section>
+</main>
+<footer>Summary of the MPI compound interest series</footer>
+
+<script>
+const V = id => `https://www.youtube.com/watch?v=${id}`;
+const faqs = [
+ {t:"What is this FAQ series?", id:"eI3aMXOMSw0", a:[["Educational answers to common questions about MPI and financial topics, to help people make informed decisions.",8],["Viewers are encouraged to email additional questions for possible inclusion.",36]]},
+ {t:"What is the “MPI jump”?", id:"73DYCNHABS4", a:[["It typically begins in year three of an IUL policy: you access cash value through an index loan and reinvest it in the policy to accelerate compounding.",43],["You sign an annual authorization form. The loan acts as an additional contribution and need not be repaid during your lifetime.",135],["Because the loan stays inside the policy and is protected from market risk, no interest payments are required from you; costs are covered internally by cash value.",168],["It can take about 60 days and may need an extra health exam, which can bring more coverage at no extra cost.",118]]},
+ {t:"How do index loans work?", id:"RyPW6Gym1TE", a:[["They give tax-free access to cash value without credit checks, and the funds can be reinvested in the index strategy.",30],["An annual authorization form is signed, and the insurer typically adds the funds directly to the account.",101],["Used as additional contributions, they need no repayment in your lifetime; the insurer recovers the loan and interest from the policy value at death.",128],["Interest charges continue in market downturns, but no out-of-pocket payments are needed because cash value can cover them.",156]]},
+ {t:"Why do I get invoices for loan interest?", id:"8dgwpKDIAZ8", a:[["Insurers send invoices so you know the outstanding balance and to prevent a policy lapse.",12],["For the MPI premium strategy, paying the loan interest is neither required nor recommended, as long as cash value is sufficient.",68],["For loans used for outside purposes, like debt repayment or investments, repaying loan and interest may be advisable to protect cash value.",40],["You may pay down balances or raise contributions; consult a licensed professional.",98]]},
+ {t:"How do management fees affect retirement?", id:"A5rObS3u-SY", a:[["Fees based on a percentage of account value compound over time and can cost hundreds of thousands of dollars in retirement income.",24],["401(k)s often show low initial fees that mask big long-term costs, with some fees consuming 20% to 40% of retirement income.",72],["IUL policies can use a decreasing fee structure based on contributions, possibly higher at first but lower over a lifetime.",117]]},
+ {t:"Are contributions pre-tax or post-tax? What about my 401(k)?", id:"JXvDkC_A_uM", a:[["The strategy uses IUL policies governed by Internal Revenue Code section 7702A, which requires contributions with post-tax dollars.",0],["Taking money from 401(k)s or IRAs before age 59½ typically brings a 10% penalty plus income tax, though penalty-free rollover options exist.",15]]},
+ {t:"What happens to the death benefit and loan?", id:"hnDOZlwggqM", a:[["A policy has three independent parts: the death benefit (face amount), the cash value, and the index loan.",25],["At death, the insurer pays the death benefit plus remaining cash value to the beneficiary, typically tax-free.",109],["The index loan is reclaimed by the insurer and does not reduce the death benefit or cash value.",128]]},
+ {t:"How risky is the leverage?", id:"7Hj-FOymc_A", a:[["Index loans act as additional contributions, so you earn interest on both your own cash value and borrowed funds.",24],["With a 0% floor, loan interest and expenses in a downturn are covered by cash value, preventing the policy from going upside down.",224],["Unlike margin-based leverage, which can wipe out equity in a crash, the account value holds and compounds again on a rebound.",454],["It is not risk-free: a prolonged decade of consecutive market declines could still hurt performance.",625]]}
+];
+const box = document.getElementById('faqs');
+faqs.forEach(f => {
+  const d = document.createElement('details');
+  d.innerHTML = `<summary>${f.t}</summary><ul>${f.a.map(([x,s]) =>
+    `<li>${x} <a class="ts" href="${V(f.id)}&t=${s}s" target="_blank" rel="noopener">▶ ${new Date(s*1000).toISOString().slice(14,19)}</a></li>`).join('')}</ul>`;
+  d.dataset.text = (f.t + ' ' + f.a.map(a=>a[0]).join(' ')).toLowerCase();
+  box.appendChild(d);
+});
+document.getElementById('q').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase(); let n = 0;
+  box.querySelectorAll('details').forEach(d => {
+    const m = !q || d.dataset.text.includes(q);
+    d.style.display = m ? '' : 'none'; if (m) n++;
+    if (q && m) d.open = true; else if (!q) d.open = false;
+  });
+  document.getElementById('empty').style.display = n ? 'none' : 'block';
+});
+const bar = document.getElementById('bar');
+addEventListener('scroll', () => { const h = document.documentElement;
+  bar.style.width = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100 + '%'; }, {passive:true});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+document.querySelectorAll('.section,.stat,.note').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+const links = [...document.querySelectorAll('#menu a')];
+const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), {rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.section').forEach(s => so.observe(s));
+</script>
+</body>
+</html>
